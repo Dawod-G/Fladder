@@ -110,6 +110,8 @@ class SeriesDetailViewNotifier extends StateNotifier<SeriesModel?> {
         availableEpisodes: newEpisodes,
       );
 
+      state = newState;
+
       final related = await ref.read(relatedUtilityProvider).relatedContent(seriesModel.id);
       List<SeerrDashboardPosterModel> seerrRelated = const [];
       List<SeerrDashboardPosterModel> seerrRecommended = const [];
